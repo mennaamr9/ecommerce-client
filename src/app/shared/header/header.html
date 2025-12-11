@@ -1,0 +1,178 @@
+<!-- <header>
+    My Store
+<a routerLink="home" routerLinkActive="activeLink">Home</a>
+<a routerLink="products" routerLinkActive="activeLink">Products</a>
+
+@if (name !== '') {
+  <p>Welcome {{ name }}</p>
+  <a routerLink="account" routerLinkActive="activeLink">My Account</a>
+  <button (click)="logOut()">Logout</button>
+} @else {
+  <a routerLink="login" routerLinkActive="activeLink">Login</a>
+}
+
+
+</header> -->
+<!-- -------------------------------------------------------------------------------------------------- -->
+
+
+<nav class="navbar navbar-light bg-white shadow-sm px-4 py-3">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+    <a class="navbar-brand fw-bold fs-4 text-primary" routerLink="home">
+      MyStore
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+
+      <a 
+        class="text-secondary text-decoration-none fw-semibold"
+        routerLink="home"
+        routerLinkActive="activeLink"
+      >Home</a>
+
+      <a 
+        class="text-secondary text-decoration-none fw-semibold"
+        routerLink="products"
+        routerLinkActive="activeLink"
+      >Products</a>
+
+      @if (role === 'admin') {
+        <a 
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="/dashboard/users"
+          routerLinkActive="activeLink"
+        >Users</a>
+
+        <a 
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="/dashboard/addproduct"
+          routerLinkActive="activeLink"
+        >Manage Products</a>
+
+        <a 
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="/dashboard/addcategory"
+          routerLinkActive="activeLink"
+        >Manage Category</a>
+        <a 
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="/dashboard/dashorder"
+          routerLinkActive="activeLink"
+        >Orders</a>
+      }
+
+      @if (role === 'user') {
+        <a
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="account"
+          routerLinkActive="activeLink"
+        >My Account</a>
+
+        <a
+          class="text-secondary text-decoration-none fw-semibold"
+          routerLink="cart"
+          routerLinkActive="activeLink"
+        >My Cart</a>
+      }
+
+      @if (name !== '') {
+        <button 
+          class="btn btn-primary rounded-pill px-3 ms-2"
+          (click)="logOut()"
+        >
+          Logout
+        </button>
+      }
+
+      @else {
+        <a
+          class="btn btn-primary rounded-pill px-4"
+          routerLink="login"
+        >
+          Login
+        </a>
+      }
+
+    </div>
+  </div>
+</nav>
+
+@if (name !== '') {
+  <span class="fw-semibold text-primary ms-4">
+    Welcome {{ name }}
+  </span>
+}
+
+
+
+
+
+
+
+
+
+<!-- -------------------------------------------------------------------------------------------------- -->
+
+<!-- 
+<nav class="navbar navbar-light bg-white shadow-sm px-4 py-3">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+    
+    <a class="navbar-brand fw-bold fs-4 text-primary" routerLink="home">
+      MyStore
+    </a>
+
+    
+    <div class="d-flex align-items-center gap-3">
+
+      <a 
+        class="text-secondary text-decoration-none fw-semibold"
+        routerLink="home"
+        routerLinkActive="activeLink"
+        >Home</a
+      >
+
+      <a 
+        class="text-secondary text-decoration-none fw-semibold"
+        routerLink="products"
+        routerLinkActive="activeLink"
+        >Products</a
+      >
+
+      @if (name !== '') {
+
+      <a
+        class="text-secondary text-decoration-none fw-semibold"
+        routerLink="account"
+        routerLinkActive="activeLink"
+        >My Account</a
+      >
+
+      <button 
+        class="btn btn-primary rounded-pill px-3 ms-2"
+        (click)="logOut()"
+        >
+        Logout
+      </button>
+
+      } @else {
+
+      <a
+        class="btn btn-primary rounded-pill px-4"
+        routerLink="login"
+      >
+        Login
+      </a>
+
+      }
+
+    </div>
+  </div>
+</nav>
+
+
+<span class="fw-semibold text-primary">
+        Welcome {{ name }}
+      </span>
+ -->

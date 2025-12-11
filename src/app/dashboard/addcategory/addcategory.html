@@ -1,0 +1,69 @@
+<p>addcategory works!</p>
+
+<div class="container-fluid addcategory-page d-flex justify-content-center align-items-center">
+  <div class="addcategory-card text-center">
+    <div class="icon mb-4">
+      <i class="bi bi-cart-arrow-up cart-icon"></i>
+    </div>
+
+    <form [formGroup]="addCategoryForm" (ngSubmit)="AddCategory()">
+      <div class="mb-3">
+        <input
+          formControlName="name"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Category Name"
+          autocomplete="name"
+        />
+      </div>
+      <button 
+        class="btn btn-primary login-btn w-100" 
+        type="submit">
+         SUBMIT
+      </button>
+
+
+    </form>
+  </div>
+</div> 
+
+
+
+<p>addSubcategory works!</p>
+
+<div class="container-fluid addsubcategory-page d-flex justify-content-center align-items-center">
+  <div class="addsubcategory-card text-center">
+    <div class="icon mb-4">
+      <i class="bi bi-cart-arrow-up cart-icon"></i>
+    </div>
+
+    <form [formGroup]="addSubCategoryForm" (ngSubmit)="AddSubCategory()">
+      <div class="mb-3">
+        <input
+          formControlName="name"
+          type="text"
+          class="form-control custom-input"
+          placeholder="SubCategory Name"
+          autocomplete="name"
+        />
+      </div>
+      <div class="mb-3">
+        <select formControlName="category" class="form-control custom-input">
+            <option value="">Select Category</option>
+               @for (cat of categories; track cat._id) {
+                 <option [value]="cat._id">
+                      {{ cat.name }}
+                 </option>
+               }
+        </select>
+      </div>
+      <button 
+        class="btn btn-primary login-btn w-100" 
+        type="submit">
+         SUBMIT
+      </button>
+
+
+    </form>
+  </div>
+</div> 

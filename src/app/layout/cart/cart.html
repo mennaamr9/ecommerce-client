@@ -1,0 +1,67 @@
+<div class="cart-page container py-5">
+
+  @if(cartItems.length) {
+
+    <h2 class="mb-4 cart-title">Your Cart</h2>
+
+    <div class="cart-content">
+      <div class="cart-items">
+
+        @for(item of cartItems; track $index) {
+
+          <div class="cart-item-card">
+
+            <img class="product-img"
+                 [src]="item.productId.Image ? staticURL + item.productId.Image : 'assets/noImg.png'"
+                 alt="product" />
+
+            <div class="item-info">
+              <h4 class="product-name">{{ item.productId.name }}</h4>
+              <!-- <p class="product-desc">{{ item.productId?.desc }}</p> -->
+
+              <div class="price-row">
+  <span class="item-price">Price: {{ item.price }} EGP</span>
+
+  <div class="qty-control">
+    <button (click)="updateQtyLocal(item, item.quantity - 1)">-</button>
+        <span>{{ item.quantity }}</span>
+    <button (click)="updateQtyLocal(item, item.quantity + 1)">+</button>
+
+
+  </div>
+</div>
+      <button class="remove-btn" (click)="removeItem(item)">
+      Remove
+    </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <hr />
+        <div class="summary-row">
+          <span>Total Price:</span>
+          <strong>{{ totalPrice }} EGP</strong>
+        </div>
+
+        <button class="checkout-btn" [routerLink]="['/order']">Checkout</button>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="empty-cart text-center py-5">
+      <h3>Your cart is empty</h3>
+    </div>
+
+  }
+
+</div>

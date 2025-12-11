@@ -1,0 +1,55 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 fw-bold">Users List</h2>
+  @if (users.length === 0) {
+    <p class="text-muted">No sers found.</p>
+  }
+
+  @if (users.length > 0) {
+    <table class="table table-bordered table-striped align-middle shadow-sm">
+      <thead class="table-light">
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Phone</th>
+          <th>Address</th>
+          
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of users; track user) {
+          <tr></tr>
+            <td class="fw-semibold">{{ user._id }}</td>
+
+            <td class="fw-semibold">{{ user.name }}</td>
+
+            <td>${{ user.email }}</td>
+
+            <td>{{ user.role }}</td>
+
+            <td class="text-muted" style="max-width: 200px;">
+              {{ user.phone }}
+            </td>
+            <td class="text-muted" style="max-width: 200px;">
+              <!-- {{ user.address }} -->
+            </td>
+            
+      
+            <td class="text-center">
+              <button class="btn btn-sm btn-danger" 
+                (click) ="AddButtun()"
+              >
+                 Add
+              </button>
+            </td>
+          <!-- </tr> -->
+        }
+      </tbody>
+    </table>
+  }
+
+</div>

@@ -1,0 +1,182 @@
+.cart-page {
+  max-width: 1200px;
+}
+
+.cart-title {
+  font-weight: bold;
+  font-size: 28px;
+}
+
+.cart-content {
+  display: flex;
+  gap: 25px;
+}
+
+.cart-items {
+  flex: 3;
+}
+
+.cart-item-card {
+  display: flex;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  transition: transform 0.2s ease;
+}
+
+.cart-item-card:hover {
+  transform: translateY(-3px);
+}
+
+.product-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.item-price {
+  color: #111;
+  font-weight: bold;
+}
+
+.item-qty {
+  color: #444;
+}
+
+/* Summary */
+.cart-summary {
+  flex: 1.2;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  height: fit-content;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cart-summary h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: #111;
+  padding: 12px;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.checkout-btn:hover {
+  background: #333;
+}
+
+.empty-cart h3 {
+  font-size: 22px;
+  color: #666;
+}
+
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #eee;
+  font-size: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.qty-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* زرار ريموف */
+.remove-btn {
+  margin-top: 8px;
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #e60000;
+}
+
+/* لو حابة تخليه على اليمين */
+.cart-item-card {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.qty-control button {
+  border: none;
+  padding: 3px 10px;
+  background: #ddd;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.qty-control button:hover {
+  background: #ccc;
+}

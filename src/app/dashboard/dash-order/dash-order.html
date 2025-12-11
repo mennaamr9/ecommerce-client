@@ -1,0 +1,30 @@
+<h2>All Orders</h2>
+
+<div *ngIf="orders && orders.length; else noOrders">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Change Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders; trackBy: trackByOrderId">
+        <td>{{ order.user.name }} <br> {{ order.user.email }}</td>
+        <td>{{ order.totalPrice }} EGP</td>
+        <td>
+          <span class="badge bg-info">{{ order.status }}</span>
+        </td>
+        <td>
+          <!-- dropdown لو عايزة -->
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noOrders>
+  <p>No orders found</p>
+</ng-template>

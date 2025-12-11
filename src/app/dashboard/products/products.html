@@ -1,0 +1,89 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 fw-bold">Products List</h2>
+  @if (products.length === 0) {
+    <p class="text-muted">No products found.</p>
+  }
+
+  @if (products.length > 0) {
+    <table class="table table-bordered table-striped align-middle shadow-sm">
+      <thead class="table-light">
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Slug</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>SubCategory</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of products; track product) {
+          <tr>
+            <td>
+              <img 
+                [src]="staticURL + product.Image" 
+                alt="{{ product.name }}"
+                width="60"
+                class="rounded"
+              />
+            </td>
+
+            <td class="fw-semibold">{{ product.name }}</td>
+
+            <td>${{ product.price }}</td>
+
+            <td>
+              <span 
+                class="badge"
+                [class.bg-success]="product.stock > 0"
+                [class.bg-danger]="product.stock === 0"
+              >
+                {{ product.stock }}
+              </span>
+            </td>
+
+            <td>{{ product.slug }}</td>
+
+            <td class="text-muted" style="max-width: 200px;">
+              {{ product.desc }}
+            </td>
+            <td class="text-muted" style="max-width: 200px;">
+              {{ product.category.slug }}
+            </td>
+            
+            <td class="text-muted" style="max-width: 200px;">
+              {{ product.subCategory.slug }}
+            </td>
+
+            <td class="text-center">
+              <button class="btn btn-sm btn-warning me-2">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-danger"
+              (click)="deleteProduct(product._id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</div>
+
+
+
+
+
+
+
+
+
+

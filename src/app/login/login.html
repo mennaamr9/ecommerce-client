@@ -1,0 +1,30 @@
+<div class="container-fluid login-page d-flex justify-content-center align-items-center">
+  <div class="login-card text-center">
+    <div class="icon mb-4">
+      <i class="bi bi-cart-arrow-up cart-icon"></i>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="mb-3">
+        <input
+          formControlName="email"
+          type="text"
+          class="form-control custom-input"
+          placeholder="USERNAME"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="password"
+          type="password"
+          class="form-control custom-input"
+          placeholder="PASSWORD"
+          autocomplete="current-password"
+        />
+      </div>
+      <button class="btn btn-primary login-btn w-100">LOGIN</button>
+    </form>
+  </div>
+</div>

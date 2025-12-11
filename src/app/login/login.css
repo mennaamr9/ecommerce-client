@@ -1,0 +1,67 @@
+.login-page {
+  height: 100vh;
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.login-page::before {
+  width: 600px;
+  height: 600px;
+  left: -200px;
+  bottom: -200px;
+}
+
+.login-page::after {
+  width: 400px;
+  height: 400px;
+  right: -150px;
+  top: -150px;
+}
+
+.login-card {
+  background: transparent;
+  padding: 30px;
+  width: 350px;
+}
+
+.cart-icon {
+  font-size: 60px;
+  color: white;
+}
+
+.custom-input {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  color: white;
+  padding: 10px;
+}
+
+.custom-input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.login-btn {
+  background: white !important;
+  color: #0d47a1 !important;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.forgot {
+  font-size: 13px;
+  color: white;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}

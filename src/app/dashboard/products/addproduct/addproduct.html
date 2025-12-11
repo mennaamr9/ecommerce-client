@@ -1,0 +1,189 @@
+<!-- 
+
+<div class="container-fluid addproduct-page d-flex justify-content-center align-items-center">
+  <div class="addproduct-card text-center">
+    <div class="icon mb-4">
+      <i class="bi bi-cart-arrow-up cart-icon"></i>
+    </div>
+
+    <form [formGroup]="addProductForm" (ngSubmit)="AddProduct()">
+      <div class="mb-3">
+        <input
+          formControlName="name"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Product Name"
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="price"
+          type="number"
+          class="form-control custom-input"
+          placeholder="Product Price"
+          autocomplete="price"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="stock"
+          type="number"
+          class="form-control custom-input"
+          placeholder="Product Stock"
+          autocomplete="stock"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="desc"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Product Describtion"
+          autocomplete="desc"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="Image"
+          type="file"
+          class="form-control custom-input"
+          (change)="onImageSelected($event)"
+          placeholder="Product Image"
+          autocomplete="image"
+        />
+      </div>
+
+        <div class="mb-3">
+          <select formControlName="category" class="form-control custom-input">
+            <option value="">Select Category</option>
+               @for (cat of categories; track cat._id) {
+                 <option [value]="cat._id">
+                      {{ cat.name }}
+                 </option>
+               }
+          </select>
+          </div>
+ <div class="mb-3">
+   <select formControlName="subcategory" class="form-control custom-input">
+    <option value="">Select Subcategory</option>
+    @for (sub of filteredSubcategories; track sub._id) {
+      <option [value]="sub._id">
+        {{ sub.name }}
+      </option>
+    }
+    </select>
+ </div>
+      <button 
+        class="btn btn-primary login-btn w-100" 
+        type="submit">
+         SUBMIT
+      </button>
+
+
+    </form>
+  </div>
+</div> 
+
+<app-addcategory></app-addcategory> -->
+
+
+
+
+<div class="container-fluid addproduct-page d-flex justify-content-center align-items-center">
+  <div class="addproduct-card text-center">
+    <div class="icon mb-4">
+      <i class="bi bi-cart-arrow-up cart-icon"></i>
+    </div>
+
+    <form [formGroup]="addProductForm" (ngSubmit)="AddProduct()">
+      <div class="mb-3">
+        <input
+          formControlName="name"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Product Name"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="price"
+          type="number"
+          class="form-control custom-input"
+          placeholder="Product Price"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="stock"
+          type="number"
+          class="form-control custom-input"
+          placeholder="Product Stock"
+        />
+      </div>
+
+      <div class="mb-3">
+        <input
+          formControlName="desc"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Product Description"
+        />
+      </div>
+
+      <!-- Image Upload (no formControlName) -->
+      <div class="mb-3">
+        <input
+          type="file"
+          class="form-control custom-input"
+          (change)="onImageSelected($event)"
+        />
+      </div>
+
+      <!-- Category -->
+      <div class="mb-3">
+        <select formControlName="category" class="form-control custom-input">
+          <option value="">Select Category</option>
+          @for (cat of categories; track cat._id) {
+            <option [value]="cat._id">
+              {{ cat.name }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <!-- Subcategory -->
+        <div class="mb-3">
+   <select formControlName="subCategory" class="form-control custom-input">
+    <option value="">Select Subcategory</option>
+    @for (sub of filteredSubcategories; track sub._id) {
+      <option [value]="sub._id">
+        {{ sub.name }}
+      </option>
+    }
+    </select>
+  </div>
+      <!-- <div class="mb-3">
+        <select formControlName="subcategory" class="form-control custom-input">
+          <option value="">Select Subcategory</option>
+          @for (sub of (filteredSubcategories ?? []); track sub._id) {
+            <option [value]="sub._id">
+              {{ sub.name }}
+            </option>
+          }
+        </select>
+      </div> -->
+
+      <button class="btn btn-primary login-btn w-100" type="submit">SUBMIT</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- <app-addcategory></app-addcategory> -->

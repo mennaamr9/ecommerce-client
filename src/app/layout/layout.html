@@ -1,0 +1,23 @@
+<!-- <header>
+    My Store
+<a routerLink="home" routerLinkActive="activeLink">Home</a>
+<a routerLink="products" routerLinkActive="activeLink">Products</a>
+
+@if (name !== '') {
+  <p>Welcome {{ name }}</p>
+  <a routerLink="account" routerLinkActive="activeLink">My Account</a>
+  <button (click)="logOut()">Logout</button>
+} @else {
+  <a routerLink="login" routerLinkActive="activeLink">Login</a>
+}
+
+
+</header> -->
+<app-header></app-header>
+
+<router-outlet></router-outlet>
+
+<footer>
+  @mystore 2025
+</footer>
+
